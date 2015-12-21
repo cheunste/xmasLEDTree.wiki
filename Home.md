@@ -7,14 +7,10 @@ Work in progress....
 2. [How To Use](#how-to-use)
 3. [Design Details and Design Changes](#design-details-and-design-changes)
 4. [To-Do](#4to-do)
-
-    a.[Schematic](#schematic)
-
-    b.[Android App](#android-app)
-
-    c.[Raspberry Pi[(#raspberry-pi)
-
-    d.[Microcontroller](#micocontroller)
+    * [Schematic](#schematic)
+    * [Android App](#android-app)
+    * [Raspberry Pi](#raspberry-pi)
+    * [Microcontroller](#micocontroller)
 
 ##Introduction
 
