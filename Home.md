@@ -37,20 +37,24 @@ The "tree" itself is built from acrylic glass, a pvc pipe and a block of wood. E
 2. Set up a static IP address for the raspberry pi. Make sure port 9000 is open or change the port.
 3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.
 4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well.
-5. Build the LEDTreeApp project and load the apk file to your android device.
-6. Open up MPLAB and load the LEDController.X project.  
-7. Flash the pic18f microcontroller.  
-8. Construct the circuit shown in Schematic 1.  
-9. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
+5. ssh into the raspberry pi 
+X. Build the LEDTreeApp project and load the apk file to your android device.
+X. Open up MPLAB and load the LEDController.X project.  
+X. Flash the pic18f microcontroller.  
+X. Construct the circuit shown in Schematic 1.  
+X. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
 
 ##Notes and Requirements
 
 ###1. Android app
 **Requirement:**  
 Android studio  
+An Android smartphone
 
 **Notes:**  
-The IP Address the android app uses to find the raspberry pi server is hard coded. You need to know the IP address of the raspberry pi server and entered it in the app.
+The IP Address the android app uses to find the raspberry pi server is hard coded. You need to know the IP address of the raspberry pi server and entered it in the app.  
+
+Technically, the Android app is not really needed since commands are sent using HTTP and as long as there is a computer on the same network as the raspberry pi, you can send it from a computer instead. [See the raspberry pi section for more details](#2-raspberry-pi).
 
 ###2. Raspberry Pi
 
@@ -70,6 +74,25 @@ more information] (http://raspberrypi.stackexchange.com/a/12967)
 
 The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.  
 
+**Commands:**
+The raspberry pi servers accepts the following commands from the Android app in JSON format:  
+Animation commands:  
+* {"BOUNCE":X}
+* {"SPECTRUM":X}
+* {"RGSTRIPS":X}
+* {"RGLEVEL":X}
+* {"RANDOM":X}
+* {"RING":X}
+* {"SOUND":X}
+* {"LED":X}
+where X is either 0 (off) or 1 (on)
+
+The following shows an example of how to send commands from your computer to the raspberry pi using python and the python [requests library](http://docs.python-requests.org/en/latest/)
+`import requests as r
+url="http://192.168.1.123"
+jsonData={}
+ r.post(url,jsonData)
+`
 ###3. Microcontroller
 **Requirment:**  
 
