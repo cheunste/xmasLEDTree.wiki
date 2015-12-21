@@ -43,7 +43,8 @@ The "tree" itself is built from acrylic glass, a pvc pipe and a block of wood. E
 
 ###1. Android app
 Requirement:
-Install Android studio
+
+Android studio
 
 Notes:
 The IP Address the android app uses to find the raspberry pi server is hard coded. You need to know the IP address of the raspberry pi server and entered it in the app.
@@ -51,8 +52,11 @@ The IP Address the android app uses to find the raspberry pi server is hard code
 ###2. Raspberry Pi
 
 Requirement:
+
 [cherrypy] (http://www.cherrypy.org/)
+
 [pygame] (http://pygame.org/hifi.html)
+
 [GPIO] (https://pypi.python.org/pypi/RPi.GPIO)
 
 Notes:
@@ -66,7 +70,9 @@ The three files, musicManager.py, gpioManager.py and httpServer.py needs to be i
 
 ###3. Microcontroller
 Requirment:
+
 MPLABX
+
 A PIC18F46k80 microcontroller. 
 
 Note:
@@ -101,25 +107,40 @@ The raspberry pi was originally going to be used as a middleman whose purpose is
 ###4.TO-DO
 
 ####Schematic
-There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis. However, as a result of this, if a low impedance speaker is attached, then the LM386 will overheating. A gain of 200 may not be necessary in theory.
+-There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis. However, as a result of this, if a low impedance speaker is attached, then the LM386 will overheating. A gain of 200 may not be necessary in theory.
 
-A gain of 20 will do just fine for hearing, but more capacitors are needed to attach in series with the speaker to remove static noises. Also, some way to control volume through software is needed.
+-A gain of 20 will do just fine for hearing, but more capacitors are needed to attach in series with the speaker to remove static noises. Also, some way to control volume through software is needed.
 
-The original design from Simon Inns, instead of a speaker, Simon uses another audio jack to send the audio output to an external circuit. Perhaps I should consider doing the same?
+-The original design from Simon Inns, instead of a speaker, Simon uses another audio jack to send the audio output to an external circuit. Perhaps I should consider doing the same?
 
 ####Android App
--Integrate Material Design
+
+
+-Make it so that the IP Address of the Raspberry pi can be entered by user in a text box as opposed to hard coding it. You can have a default IP in the text box if you want.
+
+-Integrate Material Design with green, red or something with Holiday theme color.
+
+-Do something about the buttons. They look awful.
+
 -Add audio control (only doable once audio hardware have been figured out).
+
 -The bits in the "Lights" section needs to be flipped. Currently "ON" is for turning off the lights and "OFF" is for turning it on. 
+
 
 ####Raspberry PI
 -Move away from pygame and to something that is actually meant for playing music. Currently, there is no way I can think of to skip music.
+
 -There is a way to control volume, but due to the current design, maxing out the volume on both the raspberry pi and pygame still produces a soft sound.
+
 -Fix bugs in relation with activation timing.
+
 -Raspberry pi does not seem to shut lights off when outside of activation time. Not sure if this is microcontroller problem or what.
 
 ###Micocontroller
 -Figure out why certain animation modes are not activated when pi turns on correct pin. Did you forget to disable something?
+
 -clearAllLED() only works for the top half of the tree. Everything in base 6, 5, and half of four are still lit
+
 -In the stripAnimation.c file, there needs to be a better way to implement the colorSelection function. Currently, it does work, but as a result of how it is implemented, the maxColorChoices and minColorChoices needs to be hard coded.
+
 -I am still debating whether there needs to be more color, or less color options.
