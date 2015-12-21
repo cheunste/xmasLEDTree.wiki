@@ -34,11 +34,10 @@ The "tree" itself is built from acrylic glass, a pvc pipe and a block of wood. E
 `
     git clone https://github.com/cheunste/xmasLEDTree
 `
-2. Set up a static IP address for the raspberry pi. Make sure port 9000 is not in use. You can change the port, if you want.
+2. Set up a static IP address for the raspberry pi. Make sure port 9000 is open or change the port.
 3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.
 4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well.
 5. Build the LEDTreeApp project and load the apk file to your android device.
-
 6. Open up MPLAB and load the LEDController.X project.  
 7. Flash the pic18f microcontroller.  
 8. Construct the circuit shown in Schematic 1.  
