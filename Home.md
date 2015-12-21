@@ -62,13 +62,14 @@ The IP Address the android app uses to find the raspberry pi server is hard code
 [GPIO] (https://pypi.python.org/pypi/RPi.GPIO)  
 
 **Notes:**  
-folderPath needs to be changed in the musicManager.py file to your music folder path on the rapsberry pi
+The folderPath variable needs to be changed in the musicManager.py file to your music folder path on the rapsberry pi  
 
-Start the server by performing 'sudo python httpServer.py'. Need to do this because of threading and GPIO usage requires sudo.
+Start the server by performing 'sudo python httpServer.py'. Need to do this because of threading and GPIO usage requires sudo.  
 
-GPIO pins can be changed in the gpioManager file and GPIO pins use BCM notation. Refer to the following [post for more information] (http://raspberrypi.stackexchange.com/a/12967)
+GPIO pins can be changed in the gpioManager file and GPIO pins use BCM notation. Refer to the following [post for 
+more information] (http://raspberrypi.stackexchange.com/a/12967)  
 
-The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.
+The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.  
 
 ###3. Microcontroller
 **Requirment:**  
@@ -93,7 +94,7 @@ Other methodologies such as I2C or UART is not used to communicate between the r
 ##Design Details and Design Changes
 As mentioned earlier, this project is based off of HNTE's LEDmas Tree, but I wanted to play music at the same time (in HNTE's youtube video, it looks like the music is just added on). I decided to add a spectrum analyzer because I wanted a way to visualize sound. 
 
-The original design for this LED Christmas Tree allows a user to use an app to select music, send the music to the christmas tree and a microcontroller generates lights based on fourier analyzsis from the audio wave. However, this turned out to be significantly time consuming and cutbacks were made.
+The original design for this LED Christmas Tree allows a user to use an app to select music, send the music to the Christmas tree and a microcontroller generates lights based on Fourier analysis from the audio wave. However, this turned out to be significantly time consuming and cutbacks were made.
 
 Originally, each LED Strip was suppose to be controlled individually by the microcontroller, however, this turned out to be impossible with a single PIC chip. The reason for this is because the WS2812 have incredibily strict timing and referencing pins using decision statements takes a significant amount of time. 
 
@@ -109,7 +110,7 @@ The raspberry pi was originally going to be used as a middleman whose purpose is
 ###4.TO-DO
 
 ####Schematic
--There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis. However, as a result of this, if a low impedance speaker is attached, then the LM386 will overheating. A gain of 200 may not be necessary in theory.
+-There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis, but in theory, it the gain shouldn't be maxed out. As a result of this, if a low impedance speaker is attached, then the LM386 will overheating. 
 
 -A gain of 20 will do just fine for hearing, but more capacitors are needed to attach in series with the speaker to remove static noises. Also, some way to control volume through software is needed.
 
