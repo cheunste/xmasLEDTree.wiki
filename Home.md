@@ -16,7 +16,7 @@ Work in progress....
 
 This is the github page for the LED Christmas Tree project shown in XXXXXXXXXXXXXX. The LED Christmas Tree is a project that is inspired by the [LEDmas Tree by HNTE] (http://www.hownottoengineer.com/projects/ledMAS.html).
 
-Unlike HNTE's  LEDmas Tree, this version is significantly smaller (hence a bit cheaper), play music, can be somewhat controlled by user via an android app and has a spectrum analyzer mode that lights up LEDs based on the music that's playing.
+Unlike HNTE's  LEDmas Tree, this version is significantly smaller, fewer LEDs, play music, can be controlled by a user via an android app and has a spectrum analyzer animation mode that lights up LEDs based on the music that's playing.
 
 The entire project contains five separate parts
 
@@ -30,19 +30,20 @@ The "tree" itself is built from acrylic glass, a pvc pipe and a block of wood. E
 
 ##How To Use
 
+Note: This assumes the circuit have already been built.
+
 1. Clone repository
+`    git clone https://github.com/cheunste/xmasLEDTree
 `
-    git clone https://github.com/cheunste/xmasLEDTree
-`
-2. Set up a static IP address for the raspberry pi. Make sure port 9000 is open or change the port.
-3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.
-4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well.
-5. ssh into the raspberry pi 
-X. Build the LEDTreeApp project and load the apk file to your android device.
-X. Open up MPLAB and load the LEDController.X project.  
-X. Flash the pic18f microcontroller.  
-X. Construct the circuit shown in Schematic 1.  
-X. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
+2. Set up a static IP address for the raspberry pi. Make sure port 9000 is open or change the port.  
+3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.  
+4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well
+
+5. Build the LEDTreeApp project and load the apk file to your android device.  
+6. Open up MPLAB and load the LEDController.X project.  
+7. Flash the pic18f microcontroller.  
+8. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
+9. SSH into the rapsberry pi and start up the httpServer.py file by using `sudo nohup python httpServer.py`.  
 
 ##Notes and Requirements
 
@@ -75,7 +76,7 @@ more information] (http://raspberrypi.stackexchange.com/a/12967)
 The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.  
 
 **Commands:**
-The raspberry pi servers accepts the following commands from the Android app in JSON format:  
+The raspberry pi servers accepts the following commands in JSON format:  
 Animation commands:  
 * {"BOUNCE":X}
 * {"SPECTRUM":X}
@@ -87,11 +88,26 @@ Animation commands:
 * {"LED":X}
 where X is either 0 (off) or 1 (on)
 
-The following shows an example of how to send commands from your computer to the raspberry pi using python and the python [requests library](http://docs.python-requests.org/en/latest/)
+The following shows an example of how to send commands from another computer to the raspberry pi using python and the [requests library](http://docs.python-requests.org/en/latest/). The following example assumes the raspberry pi server is running.
+
 `import requests as r
+#url is the raspberry pi's ip address.
 url="http://192.168.1.123"
-jsonData={}
- r.post(url,jsonData)
+
+#jsonData can be any of the commands mentioned above.
+
+#Pauses sound
+jsonData={"SOUND":0}
+r.post(url,jsonData)
+
+
+#Play sound
+jsonData={"SOUND":1}
+r.post(url,jsonData)
+
+#Change animation to Ring
+jsonData={"RING":1}
+r.post(url,jsonData)
 `
 ###3. Microcontroller
 **Requirment:**  
