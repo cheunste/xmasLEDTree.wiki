@@ -7,10 +7,15 @@ Work in progress....
 2. [How To Use](#how-to-use)
 3. [Design Details and Design Changes](#design-details-and-design-changes)
 4. [To-Do](#4to-do)
+
     a.[Schematic](#schematic)
+
     b.[Android App](#android-app)
+
     c.[Raspberry Pi[(#raspberry-pi)
+
     d.[Microcontroller](#micocontroller)
+
 ##Introduction
 
 This is the github page for the LED Christmas Tree project shown in XXXXXXXXXXXXXX. The LED Christmas Tree is a project that is inspired by the [LEDmas Tree by HNTE] (http://www.hownottoengineer.com/projects/ledMAS.html).
