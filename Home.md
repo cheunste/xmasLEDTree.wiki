@@ -39,32 +39,29 @@ The "tree" itself is built from acrylic glass, a pvc pipe and a block of wood. E
 4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well.
 5. Build the LEDTreeApp project and load the apk file to your android device.
 
-6. Open up MPLAB and load the LEDController.X project.
-7. Flash the pic18f microcontroller.
-8. Construct the circuit shown in Schematic 1.
-9. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.
+6. Open up MPLAB and load the LEDController.X project.  
+7. Flash the pic18f microcontroller.  
+8. Construct the circuit shown in Schematic 1.  
+9. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
 
 ##Notes and Requirements
 
 ###1. Android app
-Requirement:
+**Requirement:**  
+Android studio  
 
-Android studio
-
-Notes:
+**Notes:**  
 The IP Address the android app uses to find the raspberry pi server is hard coded. You need to know the IP address of the raspberry pi server and entered it in the app.
 
 ###2. Raspberry Pi
 
-Requirement:
+**Requirement:**  
 
-[cherrypy] (http://www.cherrypy.org/)
+[cherrypy] (http://www.cherrypy.org/)  
+[pygame] (http://pygame.org/hifi.html)  
+[GPIO] (https://pypi.python.org/pypi/RPi.GPIO)  
 
-[pygame] (http://pygame.org/hifi.html)
-
-[GPIO] (https://pypi.python.org/pypi/RPi.GPIO)
-
-Notes:
+**Notes:**  
 folderPath needs to be changed in the musicManager.py file to your music folder path on the rapsberry pi
 
 Start the server by performing 'sudo python httpServer.py'. Need to do this because of threading and GPIO usage requires sudo.
@@ -74,13 +71,13 @@ GPIO pins can be changed in the gpioManager file and GPIO pins use BCM notation.
 The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.
 
 ###3. Microcontroller
-Requirment:
+**Requirment:**  
 
 MPLABX
 
 A PIC18F46k80 microcontroller. 
 
-Note:
+**Note:**  
 FFT code and audio circuit is based off of [Simon Inns' real time audio spectrum analyzer project](waitingforfriday.com/index.php/Real-Time_Audio_Spectrum_Analyser). However, Simon uses a 10 bit ADC while the PIC18F46k80 uses a 12 bit ADC. 
 
 The FFT code does not seem to be accurate with higher frequencies (over 5kHz). Due to multiplying 12 bit integers, this could be a result of overflows.
