@@ -75,7 +75,7 @@ more information] (http://raspberrypi.stackexchange.com/a/12967)
 
 The three files, musicManager.py, gpioManager.py and httpServer.py needs to be in the same directory.  
 
-**Commands:**
+**Commands:**  
 The raspberry pi servers accepts the following commands in JSON format:  
 Animation commands:  
 * {"BOUNCE":X}
@@ -85,10 +85,10 @@ Animation commands:
 * {"RANDOM":X}
 * {"RING":X}
 * {"SOUND":X}
-* {"LED":X}
-where X is either 0 (off) or 1 (on)
+* {"LED":X}  
+Where X is either 0 (off) or 1 (on)  
 
-The following shows an example of how to send commands from another computer to the raspberry pi using python and the [requests library](http://docs.python-requests.org/en/latest/). The following example assumes the raspberry pi server is running.
+The following shows an example of how to send commands from another computer to the raspberry pi using python and the [requests library](http://docs.python-requests.org/en/latest/). The following example assumes the raspberry pi server is running.  
 
 `import requests as r
 #url is the raspberry pi's ip address.
@@ -145,7 +145,9 @@ In addition, since the PIC microcontroller handles both the LED lighting and per
 The raspberry pi was originally going to be used as a middleman whose purpose is to take in an audio signal the user sends from the Android app (via bluetooth) and send it to the audio circuit. This was changed so that the music is stored on the raspberry pi itself and the user can not choose music and have limited control through the android app (only change animation, pause/play music). In addition, communication between the raspberry pi and android is now handled through HTTP and data is send in the form of JSON. The main reason for this change is because Android development is significantly time consuming and complex.
 
 
-###4.TO-DO
+###4.Improvements
+
+While the project is completed and everything does work, there could be some improvement and optimizations in all aspects of the project.  
 
 ####Schematic
 -There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis, but in theory, it the gain shouldn't be maxed out. As a result of this, if a low impedance speaker is attached, then the LM386 will overheating. 
