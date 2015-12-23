@@ -14,7 +14,7 @@ Work in progress....
 
 ##Introduction
 
-This is the github page for the LED Christmas Tree project shown in XXXXXXXXXXXXXX. The LED Christmas Tree is a project that is inspired by the [LEDmas Tree by HNTE] (http://www.hownottoengineer.com/projects/ledMAS.html).
+This is the github page for the LED Christmas Tree project posted on [reddit's DIY subbreddit](https://www.reddit.com/r/DIY/comments/3y0464/led_spectrum_tree_just_in_time_for_christmas/). The LED Christmas Tree is a project that is inspired by the [LEDmas Tree by HNTE] (http://www.hownottoengineer.com/projects/ledMAS.html).
 
 Unlike HNTE's  LEDmas Tree, this version is significantly smaller, fewer LEDs, play music, can be controlled by a user via an android app and has a spectrum analyzer animation mode that lights up LEDs based on the music that's playing.
 
