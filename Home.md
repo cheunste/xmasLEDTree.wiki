@@ -1,5 +1,3 @@
-# xmasLEDTree
-
 Work in progress....
 
 
@@ -42,9 +40,12 @@ Note: This assumes the circuit have already been built.
 5. Build the LEDTreeApp project and load the apk file to your android device.  
 6. Open up MPLAB and load the LEDController.X project.  
 7. Flash the pic18f microcontroller.  
-8. Hook up the connection for the raspberry pi to the microcontroller circuit shown in ![Schematic 1](http://imgur.com/7eGO4dz).   
+8. Hook up the connection for the raspberry pi to the microcontroller circuit shown in Schematic 1.  
 9. SSH into the rapsberry pi and start up the httpServer.py file by using `sudo nohup python httpServer.py`.  
 
+Schematic 1  
+
+![](http://i.imgur.com/7eGO4dz.jpg?1)
 ##Notes and Requirements
 
 ###1. Android app
