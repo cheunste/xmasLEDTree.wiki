@@ -35,7 +35,7 @@ Note: This assumes the circuit have already been built.
 1. Clone repository
 `    git clone https://github.com/cheunste/xmasLEDTree
 `
-2. Set up a static IP address for the raspberry pi. Make sure port 9000 is open or change the port.  
+2. Set up a static IP address for the raspberry pi (if you haven't already. I'll let you google this). Make sure port 9000 is open or change the port.  
 3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.  
 4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well
 
@@ -66,9 +66,12 @@ Technically, the Android app is not really needed since commands are sent using 
 [GPIO] (https://pypi.python.org/pypi/RPi.GPIO)  
 
 **Notes:**  
+
+Make sure you have static ip address on the raspberry pi set up
+
 The folderPath variable needs to be changed in the musicManager.py file to your music folder path on the rapsberry pi  
 
-Start the server by performing 'sudo python httpServer.py'. Need to do this because of threading and GPIO usage requires sudo.  
+Start the server by performing 'sudo nohup python httpServer.py'. Need to do this because of threading and GPIO usage requires sudo.  
 
 GPIO pins can be changed in the gpioManager file and GPIO pins use BCM notation. Refer to the following [post for 
 more information] (http://raspberrypi.stackexchange.com/a/12967)  
@@ -89,17 +92,16 @@ Animation commands:
 Where X is either 0 (off) or 1 (on)  
 
 The following shows an example of how to send commands from another computer to the raspberry pi using python and the [requests library](http://docs.python-requests.org/en/latest/). The following example assumes the raspberry pi server is running.  
-
-`import requests as r
-#url is the raspberry pi's ip address.
-url="http://192.168.1.123"
+```
+import requests as r  
+#url is the raspberry pi's ip address. XXX.XXX.X.XXX is the ip address of your raspberry pi.
+url="http://XXX.XXX.X.XXX"`
 
 #jsonData can be any of the commands mentioned above.
 
 #Pauses sound
 jsonData={"SOUND":0}
 r.post(url,jsonData)
-
 
 #Play sound
 jsonData={"SOUND":1}
@@ -108,7 +110,7 @@ r.post(url,jsonData)
 #Change animation to Ring
 jsonData={"RING":1}
 r.post(url,jsonData)
-`
+```
 ###3. Microcontroller
 **Requirment:**  
 
@@ -145,45 +147,29 @@ In addition, since the PIC microcontroller handles both the LED lighting and per
 The raspberry pi was originally going to be used as a middleman whose purpose is to take in an audio signal the user sends from the Android app (via bluetooth) and send it to the audio circuit. This was changed so that the music is stored on the raspberry pi itself and the user can not choose music and have limited control through the android app (only change animation, pause/play music). In addition, communication between the raspberry pi and android is now handled through HTTP and data is send in the form of JSON. The main reason for this change is because Android development is significantly time consuming and complex.
 
 
-###4.Improvements
+###4.To-Do
 
 While the project is completed and everything does work, there could be some improvement and optimizations in all aspects of the project.  
 
 ####Schematic
--There needs to be more research on the gain. Currently it is maxed out at 200 for Fourier analysis, but in theory, it the gain shouldn't be maxed out. As a result of this, if a low impedance speaker is attached, then the LM386 will overheating. 
-
--A gain of 20 will do just fine for hearing, but more capacitors are needed to attach in series with the speaker to remove static noises. Also, some way to control volume through software is needed.
+-The gain is currently it is maxed out at 200 for Fourier analysis purposes, but in theory, the gain shouldn't be maxed out. If gain was lowered, then the sound can be louder without having to reduce the Fourier results. However, this also requires extra capacitors for the speakers and volume control on both hardware and software. Currently, sound can be heard, but it is faint and can be heard only when you're next to the tree and have decent hearing.
 
 -The original design from Simon Inns, instead of a speaker, Simon uses another audio jack to send the audio output to an external circuit. Perhaps I should consider doing the same?
 
 ####Android App
 
-
--Make it so that the IP Address of the Raspberry pi can be entered by user in a text box as opposed to hard coding it. You can have a default IP in the text box if you want.
-
 -Integrate Material Design with green, red or something with Holiday theme color.
 
--Do something about the buttons. They look awful.
-
--Add audio control (only doable once audio hardware have been figured out).
-
--The bits in the "Lights" section needs to be flipped. Currently "ON" is for turning off the lights and "OFF" is for turning it on. 
-
+-Add audio control (only doable once audio hardware have been improved).
 
 ####Raspberry PI
--Move away from pygame and to something that is actually meant for playing music. Currently, there is no way I can think of to skip music.
+
+-Move away from pygame and to something that is designed for playing music. Currently, there is no way I can think of to skip music.
 
 -There is a way to control volume, but due to the current design, maxing out the volume on both the raspberry pi and pygame still produces a soft sound.
 
--Fix bugs in relation with activation timing.
-
--Raspberry pi does not seem to shut lights off when outside of activation time. Not sure if this is microcontroller problem or what.
-
 ###Micocontroller
--Figure out why certain animation modes are not activated when pi turns on correct pin. Did you forget to disable something?
 
--clearAllLED() only works for the top half of the tree. Everything in base 6, 5, and half of four are still lit
+-In the stripAnimation.c file, there needs to be a better way to implement the colorSelection function. Currently, it does work, but as a result of how it is implemented, the maxColorChoices and minColorChoices varibles needs to be change every time you want to add a new color, remove a color, change a color, etc.
 
--In the stripAnimation.c file, there needs to be a better way to implement the colorSelection function. Currently, it does work, but as a result of how it is implemented, the maxColorChoices and minColorChoices needs to be hard coded.
-
--I am still debating whether there needs to be more color, or less color options.
+-I am still debating whether there needs to be more color, or less color options. Either way, to those checking out the repository, it is your choice
