@@ -37,7 +37,7 @@ Note: This assumes the circuit have already been built.
 `
 2. Set up a static IP address for the raspberry pi (if you haven't already. I'll let you google this). Make sure port 9000 is open or change the port.  
 3. Load music onto the raspberry pi and in the musicManager.py file located in the piServer folder, set the musicPath varible to your music directory.  
-4. Open up android studio, and open up the LEDTreeApp project. In the MainActivity.java file, set address variable in the doInBackground() method to the IP address of the raspberry pi. If you changed the port in step 3. you need to change the port as well
+4. Open up android studio, and open up the LEDTreeApp project. Build and load up the app to your android device.
 
 5. Build the LEDTreeApp project and load the apk file to your android device.  
 6. Open up MPLAB and load the LEDController.X project.  
